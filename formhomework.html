@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+    <!-- name="fame" means KEY is fame
+value comes from user
+name is an attribute whose value becomes the key used to send user input to the backend. -->
+
+    <h1>Welcome to Osho's teaching's association!</h1>
+    <h2>Contact us form</h2>
+    <form action="">
+        <label for="damn">Name:</label>
+        <input type="text" name="fame" id="damn" placeholder="apna naam liha ho marde">
+       <br> <label for="samveditya">Email:</label>   
+       <input type="email" name="game" id="saimveditya" placeholder="apna email dala ho marde" >
+       <br> 
+       <label for="lakwa">Contact:</label>
+       <input type="tel" name="came" id="lakwa" placeholder="apna number daal be">
+       <br>
+
+       <!-- Label explains → id connects → name sends → value stores -->
+       <!-- <option value="m">Male</option>
+        here , Male
+→ This is only for the user
+
+🔹 value="m"
+
+→ This is what backend receives
+
+Why not value="Male"?
+
+Short values = less data
+
+Faster processing
+
+Clean backend logic -->
+       <label for="gender">Gender:</label>
+        <select name="gender" id="gender">
+            <option value=""disabled selected>Select</option>
+            <option value="m">Male</option>
+            <option value="fm">Female</option>
+            <option value="nottosay">Not prefer to say</option>
+        </select>
+        <br>
+        <label for="dob">Date of Birth:</label>
+
+<!-- 🔑 IMPORTANT RULE (applies to ALL form fields)
+
+Backend reads ONLY name, never id, never type
+
+So whether it is:
+
+<input>
+
+<select>
+
+<textarea>
+
+👉 name is mandatory for data submission -->
+<!-- type tells browser HOW to take input -->
+
+
+    <input type="date"id="dob" name="dob"> <br>
+     <span>Rating</span>
+     <input type="radio" name="rating" id="rat1" value="1">
+     <label for="rat1">1</label>
+     <input type="radio" name="rating" id="rat2" value="2">
+     <label for="rat2">2</label>
+     <input type="radio" name="rating" id="rat3" value="3">
+     <label for="rat3">3</label>
+     <input type="radio" name="rating" id="rat4" value="4">
+     <label for="rat4">4</label>
+     <input type="radio" name="rating" id="rat5" value="5">
+     <label for="rat5">5</label>
+
+     <!-- name="rating"
+All radio buttons with same name belong to one group
+That’s why only one option can be selected
+👉 This is mandatory for grouping -->
+<!-- for="rat1"
+Connects label to input with id="rat1" -->
+
+<!-- ❓ If I change ALL id values to SAME name?
+
+❌ WRONG – will break
+
+id="rat"
+Why?
+
+id must be unique
+
+Labels will not work properly
+
+HTML becomes invalid
+
+👉 Output may look same
+👉 But label clicking will fail -->
+
+<!-- 🤞❓ Why value="1" when number is already shown?
+
+Because 👇
+
+Backend does NOT read label text
+
+Backend only receives:
+
+name=value
+
+
+So if user selects rating 3, backend gets:
+
+rating=3
+
+
+👉 Label is only for human
+👉 value is for machine -->
+<!-- Only inputs having a name are sent to backend. -->
+<br>
+
+<label for="msg">Enter your message</label><br>
+<textarea name="message" id="msg" cols="30" rows="5" placeholder="kuchh likha ho babuaan"></textarea>
+<br>
+<input type="submit" name="submit" id="submit" value="Submit">
+<input type="reset" name="reset" id="reset" value="Reset">
+ <!-- 🙀  value sets the initial value, but the backend always receives what the user finally types. -->
+
+<!-- What does value="Rohan" mean here?
+It means:
+
+“When the page loads, show Rohan inside the input box.”
+
+So value is the DEFAULT value, not a fixed value. -->
+<!-- value="Rohan" = starting suggestion
+
+User typing = final decision -->
+
+<!-- 😎👉 YES, input type="submit" can send the form data to the backend even if it has NO name and NO value attribute.
+
+✔ Form submission does NOT depend on submit button’s name or value. -->
+<!-- 🩵value is optional for submit; if present, it controls button text; browsers provide a default label when missing because submit is an action, not data. -->
+<button type="submit">ham</button>
+<label>
+    <input type="checkbox" name="subscribe" value="yes">
+    Subscribe to newsletter
+  </label>
+  <br>
+  <a href="https://www.youtube.com" target="_blank">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAMAAABC4vDmAAAAkFBMVEX/////AQH/AAD++vn///37AADxtrL2AADykY/45eXxAAD8/Pzxbm3xZ2fuZ2fsAAD1tLT0oaHzmZjxycn02tvxNDT4KCj6HR77JSX68vHye3vtdHL67e3x0tP1wsL1vb31qqj6497yU1HsPDz8ExPnQUHsgoL0TEvxLif0ZGLuVlbrp6bzEBHtmpbroaHtXF+vpqSZAAAEwUlEQVR4nO2a6XaqMBSFk5CIiFUZFUGwxVmvff+3uwl6W8eaE6Dr/jibZR0Au/MlnkyHEBQKhUKhUCgUCoVCoVAoFAqFalu8kno+Pb4/4nc6n/269frtfyTelituJZkTzoI8L0aj+Xzueb5U9yz12vc8T54YjUZFngfBLAwdJ0ssqzkLXIF3k+w9KLxuOvgooyiOJ+PFwhaCCkqrx6XkeyHUH/UkxGKxGI8ncbyJonL5ttoHTnZyx89VaihnPl33bFtQRtljXbl6eIG6Rr0Qtr3ZrvYOqdXA3GB3UN9HLw/KHh5PPr4+oSyKwy5wTUFxkvRtekOivpSxXj8x5RQuBQCJFqmvo5yZsXJL0TSlb1x0Y8ZqBUMCI8XoFtyu5I9j1muNU8XKLgxAbYFIoKTYBuqIE6tdUFJ2CAa1Z8CSg0mxFZhU2jYoyrbQDjFbt29q4wBNhYf2q88OgKaK9gLnl8QcaOqPgJYcTIpSaEvvtw+KsjUwppfPitcgKXYAjquGmqTqAGVD2PjTGuqRYoK9BPKcVC8DmXJsPQQiLYXxMJCJEGQqfBqlrksuCssfC2FIisJGeoFm8UVHUp32zGAxmgMsEdLRJdUhFndnO0FNSLE9iNRRM6ArU3Ki6RaRQdNi9Agy5f3QEG5JWZZr8eQY307FNNqUp+9IBjSfQkgpX8TpQpsWo11QoHo2aXhMqpIc1Q8gUzJ1AtL5cbLSLPOFKbWG0YHNyoBjz6lm3LkyJWm5fyJxe+cPXzQFmwKTkqYs4qx6mu3RyJQBqaoS3wc20ySVQjxx3WnDA1OyDnPNqAUyxd2+OSkVHvg+El8X/vBFfVc/InBrUINUZSuTTes1qb4FCFNuTVMqaiW716YG+jM/Tty3OtVXoSLF+nX1gUxZb7VIcdcNSo1hooEpc1IkS3taIeH3SJHMH1Kt+yG/vlqkCO9E10O+ZkKCbOi6c9FbU4QHpdDulKUpQPVVC0FQUq5s4U5q/3j9zQlQN6O9OnU9dMm6+p1xRWoKGg4bdMiybylfXn9zAmYKPMhzSf5hQ+cOwEFe92nxHpMiYXo3uHtJqhqjA+Rpto3zFCvzNbrfe1ByNgOpvj3Vb1MkGW2EZhu8PtgIRCrXJ0XyteEaB6MBbIFDu005b/ZpFmpACrjqor0UtBub7whC16d0F80oq7NoNuSw5cXWd2boeXkRYmqpS+o1kOeklsA99/a3ZsD9sYyev7C4LwArQZVyzZ9fHVA2bHVRBqq4/Q2jCXQX8je21tYZzNOvbELC1lyUjm1XH6UdsKmk7ZauQidYn8+CQjOkmIDXXrVh2yqo2DHJdvFbJSWOZjlUny0m4Ii+UVYQJ0naWqqSSC0zUPIetUrYdFaXSoOL9qY5eequzIsW4vRVTZGii9IDhvIrV1Vhwnm3v457Kl/xMvUPJFUmIWzbjnar+YzXyhP8pyq5Mxj50/52V5ZRFG3iOJ5MJuPx+HBKrzwlU6onlUap8ign8pLNRl5blsvPQbry50Xw7iTN5XveepQmM0cqDMNZEASnRFTfVymnRR6cM06dLEuaTDq9Ez9ni3KDjLV/OazkO6m4QVPkJv338s3dP+P3b5s2hUKhUCgUCoVCoVAoFAqFQqFQd/oLNV1VfCQRa/gAAAAASUVORK5CYII=" alt="youtube"
+    width="30"
+    height="30" > 
+</a>
+<a href="https://www.linkedin.com" target="_blank">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJoAAACUCAMAAABcK8BVAAAAdVBMVEX///8AZsgAZMcAYscAV8UAWcXg6ve8yupIec7y9/wAXsUAYMaOqt7H1O4AW8Xu8/pSg9ChvOUAU8Opvuba5PQycMumwOZplNc0ec7m6vfn7/m/z+17ottbidOVs+J2m9kpa8rP3PFIfs8ATcGwxulejtSCqN3INQXuAAAFCUlEQVR4nO2bYZeyLBCGE8RNUEpXqrU0c6v//xPfrDZRTBPGet5zuD/tWscuB2YYhnE2s7KysrKysrKysrKysrKysvqsvPAYBVflx9D7NM1dvrfdbTBjjN51+RNvdlvP/zBYGGTcpRg5DSFMXZ4F4ee4vFxgzlpYDzzGscg/M7bhnpMnWA88wvfvN12SYToAdoWjOEveC7aO2TDXfWDj9RvhgoK+CHYVLYI3gR027gtD2bCcuzm8g+yIXx1LSYwdJwdbnOKRJrsbLj4tpiVLM64DVoln6ZRkiTNq/jdFnQk9NSk0plktVkzGliBsQuY4GE3E5pnZ7Ga3SRbVdG5MdmGbT+ELS9k3EdIKIRc/XcKTBaS+P6asiqJadAR80TpKNiPZ8ZLCptFcK5Jw4HXBlzIgsrvn1ulShw1R2NT8VLsA3dWXS51owk6QZNvaPCiWHjrUclq6hSOTh5Pv5E8yHbNBDmkueaf7JX+y1/IEkkOReUIKE25jH3LWQkMCalHI5WALYTWHA5nNb2yd6Fr+aKm3KEDNtog0butK2Wqom4qQCILMnzctI5nNF7poaA5hNsUyZH+/rae1GtzQMMSuPlB+n5dRtYbmJvkbBVjl/UKd6YjEnP8OVTx6hQrzEU3i7lubcFWKzTfNO4M9VJ/obvi3BzTXjFw39XxhbkrmqVONk4duFkX1lZtjIMrFfJllpWD8GR0y3sFslSen+fdD19FGIvr7/1jldYjw3ZdXBWbfC3PnSe0GIdPUKFKmmivtib6I0wyfl+WWirzhfNGTGENNFwQ1qrnSQHSgkXV7oLyT24lmGNn8tfLI/Wi/XTnFuauGw9Zmkc1Xs/9etKDbFDuiouHSDG0hlEnci/YsjjodS4owK7ilapm7F+2ZvtTAjahZjeFHHQkttK6c0/0xQ1NXUC202Ur1hPgfQZupN/oAmn8ISrHZh82rSyUKmaKp0XIILT1xghHmfNnwwFwZUUO0VF2eB9C8x0kMFbILfrUfEnEzD03VgDSAdqqt06hBhAqaY4a22IxEO0jj1qzcKGgbs5Drq/WWfrRGOhBL2yYFDWeGuwM1/+5F80+yI5JVD5pxBp6PQ1ssZStzKSVT0UzrHsdxSdEINOOzvkTZGwChIfNTISUrgkITpmSzdXuyjUAjPWiNYpietu1VFAgtNq81++2lCgYNcYAqVntEYdAAxvMSPqZBgzgOSls+CoKGBMjhY2utAkEDqBNV8mJ4tBjo4KDpCBBoIE5Q6dCoFgGgIQTWx9MwGwAamNEuTirXyMagdedryAXsDTgTSDRyhiObLUoEh4ZK0Manwy8c2i9wL1tdvZMnyvaGVl/wh9E45HDefvMvE2e74KF1BYKK8+PCubGqsZP01buXsyV4L3Fa/Nnj0bdM6e0Sqi+0ynG4/uD+ZLiYoHMn1OuGaQqxSfp0j6804g6QgeRCHYqMzvIqMpjD4042M7sh41OMHq2eHjm9QsZXw7+gL4P5Ntk8+1MiNLtfuZi8E/wnG9tmfTWZm5mVR19T7oxuB2AOWBdRv5LNuGZrFG/e19a/Eq+7KuJiUs9sy8v5a3CI87e/4LI4CzrYtoOpOE/cMN+p9DuLyfOmBIRInH1P2i3fIz8JCocqr1FdX6SiThEkn33NK4n2JYtdzvCtswMz7sas3EfvfRHoiRY/h9V5XYqqm0eU6/Pq8POJCWZlZWVlZWVlZWVlZWVlZWX1f9B/OCVSg4VrAmUAAAAASUVORK5CYII" alt="linkedin"
+    width="30"
+    height="30" > 
+</form>
+</body>
+</html>
+<!-- To select whole line fast
+Ctrl + L
+Ctrl + Shift + → -->
